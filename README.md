@@ -1,5 +1,7 @@
 # plantshell
 
+![plantshell: one full loop on a 7" Raspberry Pi touch display](docs/plantshell.gif)
+
 A ~60 s looping "hacker terminal" scene for photos, full screen on a Raspberry Pi display.
 Inspired by the power-plant terminal beats of a well-known film; every line of text, host,
 tool and name in it is original and fictional. Static page, no server, no network use.
