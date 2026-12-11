@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# screen-mode solar|shell|desktop|boot|status   (matrix = alias for shell)
+# One full-screen app at a time on the Pi display. The chosen app is remembered and
+# started again at login ("boot"); "desktop" closes both and stays on the desktop
+# (boot then starts the last app again).
+set -u
+CONF="$HOME/.config/screen-mode"
+SOLAR="$HOME/solarvfd/scripts/kioskctl.sh"
+SHELL_CTL="$HOME/plantshell/scripts/ctl.sh"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+mkdir -p "$CONF"
+
+solar_off()  { "$SOLAR" off >/dev/null 2>&1; systemctl --user stop solarvfd 2>/dev/null; }
+shell_off()  { "$SHELL_CTL" off >/dev/null 2>&1; }
+
+case "${1:-status}" in
+  solar)
+    shell_off
+    systemctl --user start solarvfd
+    "$SOLAR" on >/dev/null
+    echo solar > "$CONF/mode"; echo "solar dashboard";;
+  shell|matrix)
+    solar_off
+    "$SHELL_CTL" on >/dev/null
+    echo shell > "$CONF/mode"; echo "plant shell";;
+  desktop)
+    solar_off; shell_off; echo "desktop";;
+  boot)
+    exec "$0" "$(cat "$CONF/mode" 2>/dev/null || echo solar)";;
+  status)
+    echo "boot mode: $(cat "$CONF/mode" 2>/dev/null || echo solar)"
+    pgrep -f "[s]olarvfd/chromium" >/dev/null && echo "showing: solar"
+    pgrep -f "[p]lantshell/chromium" >/dev/null && echo "showing: shell"
+    true;;
+  *) echo "usage: screen-mode solar|shell|desktop|boot|status" >&2; exit 2;;
+esac

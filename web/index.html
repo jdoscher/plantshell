@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>plantshell</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none;
+    user-select: none; -webkit-user-select: none;
+  }
+  body {
+    --fg: #c9e8c4;               /* pale green-grey phosphor */
+    font-family: "DejaVu Sans Mono", "Menlo", monospace;
+    font-size: 22px; line-height: 25px;
+    color: var(--fg);
+    text-shadow: 0 0 2px rgba(190, 255, 180, 0.55), 0 0 9px rgba(120, 255, 120, 0.18);
+  }
+  #screen {
+    position: absolute; inset: 22px 30px; margin: 0;
+    white-space: pre-wrap; word-break: break-all;
+    font: inherit;
+  }
+  .cursor {
+    display: inline-block; width: 0.6em; height: 1.05em; vertical-align: text-bottom;
+    background: var(--fg); box-shadow: 0 0 6px rgba(190, 255, 180, 0.5);
+    animation: blink 1.06s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  body.paused .cursor { animation: none; }
+  #box {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    padding: 26px 56px; background: #000;
+    border: 3px double var(--fg); box-shadow: 0 0 14px rgba(150, 255, 140, 0.25);
+    text-align: center; font-size: 30px; line-height: 44px; letter-spacing: 0.12em; white-space: nowrap;
+  }
+  #box[hidden] { display: none; }
+  /* faint glass vignette */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0) 62%, rgba(0,0,0,0.45) 100%);
+  }
+</style>
+</head>
+<body>
+<pre id="screen"></pre>
+<div id="box" hidden></div>
+<script src="script.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
